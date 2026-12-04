@@ -1,0 +1,131 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Admin RSVP · Thu Hậu & Wang Bei Bei</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Be+Vietnam+Pro:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--g:#6e8c62;--gd:#55704b;--gl:#eef2e8;--ink:#3c4a37;--mute:#7b8775;--line:#dfe5d8}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:400 15px/1.5 'Be Vietnam Pro',sans-serif;color:var(--ink);background:#f6f7f2}
+.wrap{max-width:900px;margin:0 auto;padding:22px 16px 60px}
+h1{font:600 32px 'Cormorant Garamond',serif;color:var(--gd);text-align:center}
+.sub{text-align:center;color:var(--mute);font-size:13px;margin-bottom:18px}
+.tabs{display:flex;gap:8px;justify-content:center;margin-bottom:18px}
+.tabs button{border:1px solid var(--g);background:#fff;color:var(--gd);padding:8px 16px;border-radius:99px;font:500 14px inherit;font-family:inherit;cursor:pointer}
+.tabs button.on{background:var(--g);color:#fff}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px}
+.card h2{font:600 22px 'Cormorant Garamond',serif;color:var(--gd);margin-bottom:10px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}
+.stat{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px;text-align:center}
+.stat b{display:block;font:600 28px 'Cormorant Garamond',serif;color:var(--gd)}.stat small{color:var(--mute);font-size:12px}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+input,select,textarea{font:inherit;border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:#fff;color:var(--ink);min-width:0}
+input,textarea{flex:1}
+textarea{width:100%;resize:vertical}
+.btn{border:0;background:var(--g);color:#fff;border-radius:10px;padding:10px 14px;font:500 14px inherit;font-family:inherit;cursor:pointer;white-space:nowrap}
+.btn.ghost{background:var(--gl);color:var(--gd)}.btn.sm{padding:6px 10px;font-size:13px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:9px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--mute);font-weight:500;font-size:12px;text-transform:uppercase;letter-spacing:.06em}
+.tag{display:inline-block;padding:2px 8px;border-radius:99px;font-size:12px;white-space:nowrap}
+.yes{background:#e3efdc;color:#3f6b33}.no{background:#f6e3e1;color:#9a4a42}
+.side{background:var(--gl);color:var(--gd)}
+.wish{color:var(--mute);font-size:13px;margin-top:3px}
+.link{font-size:12px;color:var(--mute);word-break:break-all}
+.hide{display:none!important}#gf input,#gf select,#gcf input{flex:1 1 140px}.gmsg{color:var(--mute);font-size:13px;margin-top:8px;min-height:18px}.empty{color:var(--mute);text-align:center;padding:18px}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:9px 16px;border-radius:99px;font-size:14px;opacity:0;transition:.3s;pointer-events:none}#toast.on{opacity:1}
+@media(max-width:640px){.stats{grid-template-columns:repeat(2,1fr)}thead{display:none}tr{display:block;border-bottom:1px solid var(--line);padding:8px 0}td{display:block;border:0;padding:2px 0}}
+#lock{position:fixed;inset:0;z-index:99;background:#f6f7f2;display:flex;align-items:center;justify-content:center;padding:16px}#lock form{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px;width:100%;max-width:340px;text-align:center}#lock h1{margin-bottom:4px}#lock input{width:100%;margin:14px 0 10px}#lock .btn{width:100%}#lerr{color:#9a4a42;font-size:13px;min-height:18px;margin-top:8px}
+</style></head><body><div id="lock"><form id="lf"><h1>Thu Hậu &amp; Wang Bei Bei</h1><div class="sub">Nhập mật khẩu để vào trang quản lý</div><input id="lp" type="password" autocomplete="current-password" placeholder="Mật khẩu"><button class="btn">Vào</button><div id="lerr"></div></form></div><div class="wrap">
+<h1>Thu Hậu &amp; Wang Bei Bei</h1><div class="sub">Trang quản lý thiệp cưới</div>
+<div class="tabs"><button class="on" data-t="rsvp">Xác nhận tham dự</button><button data-t="guest">Tên khách mời</button><button data-t="gift">Tiền mừng</button><button data-t="help">Hướng dẫn</button></div>
+
+<section id="t-rsvp">
+<div class="stats"><div class="stat"><b id="s1">0</b><small>Lượt xác nhận</small></div><div class="stat"><b id="s2">0</b><small>Sẽ đến</small></div><div class="stat"><b id="s3">0</b><small>Tổng số người</small></div><div class="stat"><b id="s4">0</b><small>Không đến</small></div></div>
+<div class="card"><div class="row" style="margin-bottom:10px"><input id="q" placeholder="Tìm tên…"><select id="ft"><option value="">Tất cả</option><option value="co">Sẽ đến</option><option value="khong">Không đến</option></select><button class="btn ghost" id="csv">Xuất Excel</button></div>
+<table><thead><tr><th>Khách</th><th>Tham dự</th><th>Số người</th><th>Bên</th><th>Thời gian</th><th></th></tr></thead><tbody id="tb"><tr><td colspan="6" class="empty">Đang tải…</td></tr></tbody></table></div>
+</section>
+
+<section id="t-guest" class="hide">
+<div class="card"><h2>Tạo link mời theo tên</h2>
+<div class="row" style="margin-bottom:8px"></div>
+<textarea id="gl" rows="4" placeholder="Mỗi dòng một tên, vd:&#10;Gia đình chú Hùng&#10;Anh Tuấn và gia đình"></textarea>
+<div class="row" style="margin-top:8px"><button class="btn" id="add">Tạo link</button><span style="color:var(--mute);font-size:13px;align-self:center">Không nhập tên thì thiệp hiện Quý gia đình</span></div></div>
+<div class="card"><h2>Danh sách link</h2><div class="row" style="margin-bottom:8px"><button class="btn ghost sm" id="cpall">Copy tất cả</button><button class="btn ghost sm" id="clr">Xóa danh sách</button></div><div id="gls"></div></div>
+</section>
+<section id="t-gift" class="hide">
+<div class="card" id="gLock"><h2>Sổ tiền mừng</h2><form id="gLf" class="row"><input id="gPw" type="password" placeholder="Mật khẩu sổ tiền mừng" autocomplete="off" required><button class="btn">Mở sổ</button></form><div class="gmsg" id="gLm"></div></div>
+<div id="gApp" class="hide">
+<div class="stats"><div class="stat"><b id="g1">0</b><small>Tổng tiền (đ)</small></div><div class="stat"><b id="g2">0</b><small>Số phong bì</small></div><div class="stat"><b id="g3">0</b><small>Tiền mặt (đ)</small></div><div class="stat"><b id="g4">0</b><small>Chuyển khoản (đ)</small></div></div>
+<div class="card"><h2 id="gTitle">Ghi phong bì</h2><form id="gf" class="row"><input id="gn" maxlength="80" placeholder="Tên khách" required><input id="ga" inputmode="numeric" placeholder="Số tiền (đ)"><select id="gm"><option>Tiền mặt</option><option>Chuyển khoản</option><option>Vàng / quà</option></select><select id="gs"><option>Nhà gái</option><option>Nhà trai</option><option>Bạn chung</option></select><input id="go" maxlength="200" placeholder="Ghi chú"><button class="btn" id="gSave">Lưu</button><button class="btn ghost hide" type="button" id="gCancel">Hủy sửa</button></form></div>
+<div class="card"><div class="row" style="margin-bottom:10px"><input id="gq" placeholder="Tìm tên…"><button class="btn ghost" id="gCsv">Xuất Excel</button><button class="btn ghost" id="gOut">Khóa sổ</button></div><div id="gList"></div></div>
+<div class="card"><h2>Đổi mật khẩu sổ</h2><form id="gcf" class="row"><input id="gOld" type="password" placeholder="Mật khẩu cũ" required><input id="gNew" type="password" placeholder="Mật khẩu mới (từ 6 ký tự)" minlength="6" required><button class="btn" id="gChg">Đổi</button></form><div class="gmsg" id="gCm"></div></div>
+</div></section>
+<section id="t-help" class="hide"><div class="card"><h2>Gửi thiệp</h2><p>Vào tab Tên khách mời, mỗi dòng nhập một tên rồi bấm Tạo link. Bấm Copy và gửi link cho đúng khách. Không nhập tên thì thiệp hiện Quý gia đình.</p></div>
+<div class="card"><h2>Xem khách xác nhận</h2><p>Tab Xác nhận tham dự hiện tên, số người và lời chúc. Có ô tìm tên, lọc và nút Xuất Excel. Nút Xóa không khôi phục được.</p></div>
+<div class="card"><h2>Sổ tiền mừng</h2><p>Mở bằng mật khẩu sổ riêng, ghi từng phong bì, sửa, xóa, xuất Excel. Có thể đổi mật khẩu sổ ở cuối trang, nhớ giữ kỹ mật khẩu mới.</p></div>
+<div class="card"><h2>Lưu ý</h2><p>Danh sách link mời chỉ lưu trên máy và trình duyệt đang dùng.</p></div></section>
+</div><div id="toast"></div>
+<script type="module">
+const $=s=>document.querySelector(s),BASE='https://thuhauwedding.khunglongcon.com/';
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('on');setTimeout(()=>e.classList.remove('on'),1600)};
+const copy=t=>navigator.clipboard.writeText(t).then(()=>toast('Đã copy')).catch(()=>prompt('Copy:',t));
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x==b));$('#t-rsvp').classList.toggle('hide',b.dataset.t!='rsvp');$('#t-guest').classList.toggle('hide',b.dataset.t!='guest');$('#t-gift').classList.toggle('hide',b.dataset.t!='gift');$('#t-help').classList.toggle('hide',b.dataset.t!='help')});
+
+const HASH='b36c5829b2c9da5acadc1eb5d4f011f9a477b3c9bde0f4c2aac7c2f32aecbeba';
+const sha=async t=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t)))].map(x=>x.toString(16).padStart(2,'0')).join('');
+let ok=false;try{ok=sessionStorage.getItem('thuhau_ok')===HASH}catch(e){}
+async function start(){
+/* RSVP */
+let rows=[];
+const A=await import("https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js"),F=await import("https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js");
+const db=F.getFirestore(A.initializeApp({apiKey:"AIzaSyDKojhw5-SFWukGSN_oSjw5vxJngrfIogo",authDomain:"vo-iu-dino-848d2.firebaseapp.com",projectId:"vo-iu-dino-848d2"}));
+const fmt=d=>d?d.toLocaleString('vi-VN',{hour:'2-digit',minute:'2-digit',day:'2-digit',month:'2-digit'}):'';
+function render(){
+  const q=$('#q').value.trim().toLowerCase(),fs='',ft=$('#ft').value;
+  const base=rows.filter(r=>!fs||r.side==fs);
+  const yes=base.filter(r=>r.attend=='co');
+  $('#s1').textContent=base.length;$('#s2').textContent=yes.length;$('#s3').textContent=yes.reduce((a,r)=>a+(+r.count||1),0);$('#s4').textContent=base.length-yes.length;
+  const v=base.filter(r=>(!ft||r.attend==ft)&&(!q||String(r.name).toLowerCase().includes(q)));
+  $('#tb').innerHTML=v.length?v.map(r=>`<tr><td><b>${esc(r.name)}</b>${r.wish?`<div class="wish">${esc(r.wish)}</div>`:''}</td><td><span class="tag ${r.attend=='co'?'yes':'no'}">${r.attend=='co'?'Sẽ đến':'Không đến'}</span></td><td>${r.attend=='co'?(+r.count||1):'-'}</td><td><span class="tag side">Thiệp mời</span></td><td>${fmt(r.t)}</td><td><button class="btn ghost sm" data-x="${r.id}">Xóa</button></td></tr>`).join(''):'<tr><td colspan="6" class="empty">Chưa có xác nhận nào</td></tr>';
+}
+F.onSnapshot(F.query(F.collection(db,"rsvp_thuhau"),F.orderBy("createdAt","desc")),s=>{rows=s.docs.map(d=>({...d.data(),id:d.id,t:d.data().createdAt?.toDate?.()}));render()},e=>{$('#tb').innerHTML='<tr><td colspan="6" class="empty">Không tải được dữ liệu</td></tr>'});
+['#q','#ft'].forEach(k=>$(k).oninput=render);
+$('#tb').onclick=async e=>{const id=e.target.dataset.x;if(!id)return;const r=rows.find(x=>x.id==id);if(!confirm('Xóa xác nhận và lời chúc của '+(r?.name||'')+'? Không khôi phục được.'))return;try{await F.deleteDoc(F.doc(db,'rsvp_thuhau',id));toast('Đã xóa')}catch(err){toast('Không xóa được')}};
+$('#csv').onclick=()=>{const c=s=>'"'+String(s??'').replace(/"/g,'""')+'"';const t='﻿Tên,Tham dự,Số người,Bên,Lời chúc,Thời gian\n'+rows.map(r=>[r.name,r.attend=='co'?'Sẽ đến':'Không đến',r.attend=='co'?(+r.count||1):0,'Thiệp mời',r.wish,fmt(r.t)].map(c).join(',')).join('\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/csv'}));a.download='rsvp-thu-hau.csv';a.click()};
+
+/* Guest links */
+const KEY='thuhau_guests';let gs=[];try{gs=JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(gs))}catch(e){}};
+const mk=(n,side)=>BASE+'?to='+encodeURIComponent(n.trim().replace(/\s+/g,'_'));
+function rg(){$('#gls').innerHTML=gs.length?'<table><tbody>'+gs.map((g,i)=>`<tr><td><b>${esc(g.n)}</b><div class="link">${esc(mk(g.n,g.s))}</div></td><td style="text-align:right;white-space:nowrap"><button class="btn sm" data-c="${i}">Copy</button> <button class="btn ghost sm" data-d="${i}">Xóa</button></td></tr>`).join('')+'</tbody></table>':'<div class="empty">Chưa có tên nào</div>'}
+$('#add').onclick=()=>{const s='',ns=$('#gl').value.split('\n').map(x=>x.trim()).filter(Boolean);if(!ns.length)return;ns.forEach(n=>gs.unshift({n,s}));$('#gl').value='';save();rg();if(ns.length==1)copy(mk(ns[0],s))};
+$('#gls').onclick=e=>{const c=e.target.dataset.c,d=e.target.dataset.d;if(c!=null)copy(mk(gs[c].n,gs[c].s));if(d!=null){gs.splice(d,1);save();rg()}};
+$('#cpall').onclick=()=>gs.length&&copy(gs.map(g=>g.n+': '+mk(g.n,g.s)).join('\n'));
+$('#clr').onclick=()=>{if(confirm('Xóa toàn bộ danh sách link?')){gs=[];save();rg()}};
+rg();
+
+/* Sổ tiền mừng: dữ liệu nằm dưới khoá suy ra từ mật khẩu sổ */
+const GV="2eb57c2840ab45e13c392ffb52a756736d8eab5dfd4b9ad48cf608be9f520707",GC='giftbook_thuhau',GM='giftbook_thuhau_meta';
+const gkey=async p=>(await sha('th-gift-key|'+p)).slice(0,40),num=n=>(+n||0).toLocaleString('vi-VN');
+let K=null,G=[],eid=null,stop=null;
+const ents=k=>F.collection(db,GC,k,'entries');
+async function valid(p){const changed=(await F.getDoc(F.doc(db,GM,'state'))).exists();return changed?(await F.getDoc(F.doc(db,GC,await gkey(p)))).exists():await sha('th-gift-verify|'+p)===GV}
+function reset(){eid=null;$('#gf').reset();$('#gTitle').textContent='Ghi phong bì';$('#gCancel').classList.add('hide')}
+function rGift(){const sum=a=>a.reduce((t,x)=>t+(x.amount||0),0),q=$('#gq').value.trim().toLowerCase();
+ $('#g1').textContent=num(sum(G));$('#g2').textContent=G.length;$('#g3').textContent=num(sum(G.filter(x=>x.method=='Tiền mặt')));$('#g4').textContent=num(sum(G.filter(x=>x.method=='Chuyển khoản')));
+ const v=G.filter(x=>!q||String(x.name).toLowerCase().includes(q));
+ $('#gList').innerHTML=v.length?'<table><tbody>'+v.map(x=>`<tr><td><b>${esc(x.name)}</b><div class="wish">${esc([x.side,x.method,x.note].filter(Boolean).join(' · '))}</div></td><td>${num(x.amount)} đ</td><td style="text-align:right;white-space:nowrap"><button class="btn ghost sm" data-e="${x.id}">Sửa</button> <button class="btn ghost sm" data-x="${x.id}">Xóa</button></td></tr>`).join('')+'</tbody></table>':'<div class="empty">Chưa ghi phong bì nào</div>'}
+function openBook(){$('#gLock').classList.add('hide');$('#gApp').classList.remove('hide');stop=F.onSnapshot(ents(K),s=>{G=s.docs.map(d=>({...d.data(),id:d.id})).sort((a,b)=>(b.at||0)-(a.at||0));rGift()},()=>{$('#gList').innerHTML='<div class="empty">Không tải được sổ</div>'})}
+function lockBook(){stop&&stop();stop=null;K=null;G=[];reset();$('#gList').innerHTML='';$('#gApp').classList.add('hide');$('#gLock').classList.remove('hide')}
+$('#gLf').onsubmit=async e=>{e.preventDefault();const p=$('#gPw').value;$('#gLm').textContent='Đang mở…';try{if(!await valid(p)){$('#gLm').textContent='Sai mật khẩu';return}K=await gkey(p);$('#gPw').value='';$('#gLm').textContent='';openBook()}catch(x){$('#gLm').textContent='Không mở được, kiểm tra mạng rồi thử lại'}};
+$('#gf').onsubmit=async e=>{e.preventDefault();const name=$('#gn').value.trim();if(!name)return;const d={name,amount:Math.min(1e9,+$('#ga').value.replace(/\D/g,'')||0),method:$('#gm').value,side:$('#gs').value,note:$('#go').value.trim()};$('#gSave').disabled=true;try{if(eid)await F.updateDoc(F.doc(db,GC,K,'entries',eid),d);else await F.addDoc(ents(K),{...d,at:Date.now()});reset();toast('Đã lưu')}catch(x){toast('Không lưu được')}$('#gSave').disabled=false};
+$('#gCancel').onclick=reset;$('#gq').oninput=rGift;$('#gOut').onclick=lockBook;
+$('#gList').onclick=async e=>{const {e:ed,x:del}=e.target.dataset;if(ed){const x=G.find(g=>g.id==ed);eid=ed;$('#gn').value=x.name;$('#ga').value=x.amount||'';$('#gm').value=x.method;$('#gs').value=x.side;$('#go').value=x.note||'';$('#gTitle').textContent='Sửa phong bì';$('#gCancel').classList.remove('hide');$('#gf').scrollIntoView({behavior:'smooth',block:'center'})}if(del){const x=G.find(g=>g.id==del);if(confirm('Xóa phong bì của '+x.name+'? Không khôi phục được.'))try{await F.deleteDoc(F.doc(db,GC,K,'entries',del))}catch(err){toast('Không xóa được')}}};
+$('#gCsv').onclick=()=>{const c=s=>{let v=String(s??'');if(/^[=+\-@]/.test(v))v="'"+v;return '"'+v.replace(/"/g,'""')+'"'};const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeffTên,Số tiền,Hình thức,Bên,Ghi chú\n'+G.map(x=>[x.name,x.amount,x.method,x.side,x.note].map(c).join(',')).join('\n')],{type:'text/csv'}));a.download='tien-mung-thu-hau.csv';a.click()};
+$('#gcf').onsubmit=async e=>{e.preventDefault();const o=$('#gOld').value,n=$('#gNew').value,m=$('#gCm');$('#gChg').disabled=true;m.textContent='Đang đổi…';try{const ok=K===await gkey(o),nk=await gkey(n);if(!ok)m.textContent='Mật khẩu cũ không đúng';else if(nk===K)m.textContent='Mật khẩu mới trùng mật khẩu cũ';else{const old=K,docs=(await F.getDocs(ents(old))).docs;await F.setDoc(F.doc(db,GC,nk),{createdAt:F.serverTimestamp()});for(const d of docs)await F.setDoc(F.doc(db,GC,nk,'entries',d.id),d.data());await F.setDoc(F.doc(db,GM,'state'),{changed:true,at:F.serverTimestamp()});for(const d of docs)await F.deleteDoc(F.doc(db,GC,old,'entries',d.id));await F.deleteDoc(F.doc(db,GC,old));stop&&stop();K=nk;openBook();$('#gcf').reset();m.textContent='Đã đổi mật khẩu sổ'}}catch(x){m.textContent='Chưa đổi được, thử lại'}$('#gChg').disabled=false};
+}
+const unlock=()=>{$('#lock').remove();start()};
+if(ok)unlock();else{$('#lp').focus();$('#lf').onsubmit=async e=>{e.preventDefault();if(await sha($('#lp').value)===HASH){try{sessionStorage.setItem('thuhau_ok',HASH)}catch(e){}unlock()}else{$('#lerr').textContent='Sai mật khẩu';$('#lp').value=''}}}
+</script></body></html>
