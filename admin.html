@@ -86,14 +86,14 @@ function render(){
   const q=$('#q').value.trim().toLowerCase(),fs='',ft=$('#ft').value;
   const base=rows.filter(r=>!fs||r.side==fs);
   const yes=base.filter(r=>r.attend=='co');
-  $('#s1').textContent=base.length;$('#s2').textContent=yes.length;$('#s3').textContent=yes.reduce((a,r)=>a+(+r.count||1),0);$('#s4').textContent=base.length-yes.length;
+  $('#s1').textContent=base.filter(r=>r.attend).length;$('#s2').textContent=yes.length;$('#s3').textContent=yes.reduce((a,r)=>a+(+r.count||1),0);$('#s4').textContent=base.filter(r=>r.attend=='khong').length;
   const v=base.filter(r=>(!ft||r.attend==ft)&&(!q||String(r.name).toLowerCase().includes(q)));
-  $('#tb').innerHTML=v.length?v.map(r=>`<tr><td><b>${esc(r.name)}</b>${r.wish?`<div class="wish">${esc(r.wish)}</div>`:''}</td><td><span class="tag ${r.attend=='co'?'yes':'no'}">${r.attend=='co'?'Sẽ đến':'Không đến'}</span></td><td>${r.attend=='co'?(+r.count||1):'-'}</td><td><span class="tag side">Thiệp mời</span></td><td>${fmt(r.t)}</td><td><button class="btn ghost sm" data-x="${r.id}">Xóa</button></td></tr>`).join(''):'<tr><td colspan="6" class="empty">Chưa có xác nhận nào</td></tr>';
+  $('#tb').innerHTML=v.length?v.map(r=>`<tr><td><b>${esc(r.name)}</b>${r.wish?`<div class="wish">${esc(r.wish)}</div>`:''}</td><td><span class="tag ${r.attend=='co'?'yes':r.attend?'no':'side'}">${r.attend=='co'?'Sẽ đến':r.attend?'Không đến':'Lời chúc'}</span></td><td>${r.attend=='co'?(+r.count||1):'-'}</td><td><span class="tag side">Thiệp mời</span></td><td>${fmt(r.t)}</td><td><button class="btn ghost sm" data-x="${r.id}">Xóa</button></td></tr>`).join(''):'<tr><td colspan="6" class="empty">Chưa có xác nhận nào</td></tr>';
 }
 F.onSnapshot(F.query(F.collection(db,"rsvp_thuhau"),F.orderBy("createdAt","desc")),s=>{rows=s.docs.map(d=>({...d.data(),id:d.id,t:d.data().createdAt?.toDate?.()}));render()},e=>{$('#tb').innerHTML='<tr><td colspan="6" class="empty">Không tải được dữ liệu</td></tr>'});
 ['#q','#ft'].forEach(k=>$(k).oninput=render);
 $('#tb').onclick=async e=>{const id=e.target.dataset.x;if(!id)return;const r=rows.find(x=>x.id==id);if(!confirm('Xóa xác nhận và lời chúc của '+(r?.name||'')+'? Không khôi phục được.'))return;try{await F.deleteDoc(F.doc(db,'rsvp_thuhau',id));toast('Đã xóa')}catch(err){toast('Không xóa được')}};
-$('#csv').onclick=()=>{const c=s=>'"'+String(s??'').replace(/"/g,'""')+'"';const t='﻿Tên,Tham dự,Số người,Bên,Lời chúc,Thời gian\n'+rows.map(r=>[r.name,r.attend=='co'?'Sẽ đến':'Không đến',r.attend=='co'?(+r.count||1):0,'Thiệp mời',r.wish,fmt(r.t)].map(c).join(',')).join('\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/csv'}));a.download='rsvp-thu-hau.csv';a.click()};
+$('#csv').onclick=()=>{const c=s=>'"'+String(s??'').replace(/"/g,'""')+'"';const t='﻿Tên,Tham dự,Số người,Bên,Lời chúc,Thời gian\n'+rows.map(r=>[r.name,r.attend=='co'?'Sẽ đến':r.attend?'Không đến':'Lời chúc',r.attend=='co'?(+r.count||1):0,'Thiệp mời',r.wish,fmt(r.t)].map(c).join(',')).join('\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/csv'}));a.download='rsvp-thu-hau.csv';a.click()};
 
 /* Guest links */
 const KEY='thuhau_guests';let gs=[];try{gs=JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){}
